@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Door Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚪 Advanced Door Simulator</h1>
+            <p>Interactive physics-based door simulation</p>
+        </header>
+
+        <div class="main-content">
+            <div class="simulation-area">
+                <canvas id="doorCanvas" width="800" height="600"></canvas>
+                <div class="interaction-overlay" id="interactionOverlay"></div>
+
+                <div class="stats-overlay">
+                    <div class="stat-item">
+                        <span class="stat-label">Angle:</span>
+                        <span class="stat-value" id="angleDisplay">0°</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Force:</span>
+                        <span class="stat-value" id="forceDisplay">0 N</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Speed:</span>
+                        <span class="stat-value" id="speedDisplay">0 m/s</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Status:</span>
+                        <span class="stat-value" id="statusDisplay">Closed</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-panel">
+                <section class="control-section">
+                    <h3>Door Type</h3>
+                    <select id="doorType" class="control-select">
+                        <option value="single-swing">Single Swing</option>
+                        <option value="double-swing">Double Swing (Saloon)</option>
+                        <option value="sliding">Sliding</option>
+                        <option value="pocket">Pocket</option>
+                        <option value="french">French Doors</option>
+                        <option value="revolving">Revolving</option>
+                    </select>
+                </section>
+
+                <section class="control-section">
+                    <h3>Material</h3>
+                    <div class="button-group">
+                        <button class="material-btn active" data-material="wood">Wood</button>
+                        <button class="material-btn" data-material="glass">Glass</button>
+                        <button class="material-btn" data-material="metal">Metal</button>
+                    </div>
+                </section>
+
+                <section class="control-section">
+                    <h3>Door Properties</h3>
+                    <div class="control-group">
+                        <label for="doorWeight">Weight</label>
+                        <input type="range" id="doorWeight" min="10" max="100" value="30">
+                        <span class="range-value" id="weightValue">30 kg</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="hingeFriction">Hinge Friction</label>
+                        <input type="range" id="hingeFriction" min="0" max="100" value="20">
+                        <span class="range-value" id="frictionValue">20%</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="springTension">Spring Tension</label>
+                        <input type="range" id="springTension" min="0" max="100" value="0">
+                        <span class="range-value" id="tensionValue">0%</span>
+                    </div>
+                </section>
+
+                <section class="control-section">
+                    <h3>Environment</h3>
+                    <div class="control-group">
+                        <label for="windPressure">Wind Pressure</label>
+                        <input type="range" id="windPressure" min="-50" max="50" value="0">
+                        <span class="range-value" id="windValue">0 Pa</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="airResistance">Air Resistance</label>
+                        <input type="range" id="airResistance" min="0" max="100" value="50">
+                        <span class="range-value" id="airValue">50%</span>
+                    </div>
+                </section>
+
+                <section class="control-section">
+                    <h3>Controls</h3>
+                    <div class="button-group vertical">
+                        <button id="lockToggle" class="control-btn">
+                            <span class="icon">🔓</span> Unlocked
+                        </button>
+                        <button id="autoToggle" class="control-btn">
+                            <span class="icon">🤚</span> Manual
+                        </button>
+                        <button id="resetBtn" class="control-btn">
+                            <span class="icon">🔄</span> Reset
+                        </button>
+                    </div>
+                </section>
+
+                <section class="control-section">
+                    <h3>View Mode</h3>
+                    <div class="button-group">
+                        <button class="view-btn active" data-view="top">Top</button>
+                        <button class="view-btn" data-view="side">Side</button>
+                        <button class="view-btn" data-view="3d">3D</button>
+                    </div>
+                </section>
+
+                <section class="control-section">
+                    <h3>Scenarios</h3>
+                    <select id="scenario" class="control-select">
+                        <option value="normal">Normal</option>
+                        <option value="windy">Windy Day</option>
+                        <option value="heavy">Heavy Door</option>
+                        <option value="broken">Broken Spring</option>
+                        <option value="sticky">Sticky Hinges</option>
+                        <option value="emergency">Emergency Exit</option>
+                    </select>
+                </section>
+
+                <section class="control-section">
+                    <h3>Audio</h3>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="enableSound" checked>
+                        Sound Effects
+                    </label>
+                    <div class="control-group">
+                        <label for="volumeControl">Volume</label>
+                        <input type="range" id="volumeControl" min="0" max="100" value="30">
+                        <span class="range-value" id="volumeValue">30%</span>
+                    </div>
+                </section>
+
+                <section class="control-section">
+                    <h3>Display Options</h3>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="showForces" checked>
+                        Show Force Vectors
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="showGrid">
+                        Show Grid
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="educationMode">
+                        Physics Info Panel
+                    </label>
+                </section>
+            </div>
+        </div>
+
+        <div class="info-panel" id="infoPanel" style="display: none;">
+            <h3>How It Works</h3>
+            <div id="infoContent"></div>
+        </div>
+    </div>
+
+    <div class="tooltip" id="tooltip" style="display: none;"></div>
+
+    <script src="physics.js"></script>
+    <script src="doors.js"></script>
+    <script src="sounds.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
